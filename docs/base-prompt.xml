@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project_blueprint>
+  <meta>
+    <project_name>和食屋 なごみ (Nagomi)</project_name>
+    <description>
+      「季節の移ろい」と「一期一会」を体現する、和食料理店のLP型Webサイト。
+      静謐な余白(Ma)、和紙の質感、所作を感じさせるモーションにより、デジタル空間で五感に響く体験を提供する。
+    </description>
+    <last_updated>2026-01-08</last_updated>
+    <source_documents>
+      <doc>docs/基本設計書.md</doc>
+      <doc>docs/design-system.xml</doc>
+    </source_documents>
+  </meta>
+
+  <tech_stack>
+    <framework>Next.js (App Router)</framework>
+    <language>TypeScript</language>
+    <styling>Tailwind CSS</styling>
+    <deployment>Cloudflare Pages</deployment>
+    <constraints>
+      <responsive>True (Mobile First)</responsive>
+      <accessibility>WCAG AA (High Contrast for Elderly)</accessibility>
+    </constraints>
+  </tech_stack>
+
+  <directory_structure>
+    <root>
+      <dir name="docs">
+        <file name="base-prompt.xml">Source of Truth</file>
+      </dir>
+      <dir name="public">
+        <dir name="assets">
+          <dir name="images">Food and Interior photos</dir>
+          <dir name="patterns">Textures (washi-noise.png)</dir>
+        </dir>
+      </dir>
+      <dir name="src">
+        <dir name="app">
+          <file name="layout.tsx">Root Layout (Fonts, Metadata)</file>
+          <file name="page.tsx">Top Page (LP)</file>
+          <file name="globals.css">Global Styles & Tailwind Config</file>
+        </dir>
+        <dir name="components">
+          <dir name="ui">
+            <component name="Button">Primary/Outline buttons</component>
+            <component name="Modal">Lightbox for images</component>
+            <component name="Icon">SVG Icons (Line Art)</component>
+          </dir>
+          <dir name="layout">
+            <component name="Header">Follow-scroll navigation</component>
+            <component name="Footer">Copyright & Social</component>
+          </dir>
+          <dir name="features">
+            <component name="Hero">First View with seasonal notice</component>
+            <component name="NewsList">Seasonal announcements</component>
+            <component name="Concept">Story telling section</component>
+            <component name="Menu">Course and A La Carte lists</component>
+            <component name="Interior">Space introduction slider</component>
+            <component name="Access">Map and Info</component>
+          </dir>
+        </dir>
+        <dir name="lib">
+          <file name="utils.ts">Helper functions (clsx, twMerge)</file>
+          <file name="constants.ts">Site config & data</file>
+        </dir>
+        <dir name="styles">
+          <file name="fonts.ts">Google Fonts (Zen Old Mincho)</file>
+        </dir>
+      </dir>
+    </root>
+  </directory_structure>
+
+  <design_system_ref>
+    <colors>
+      <bg_primary>#FCFAF5 (胡粉色)</bg_primary>
+      <bg_secondary>#F2EFE6 (練色)</bg_secondary>
+      <text_primary>#2B2B2B (墨色)</text_primary>
+      <accent_gold>#B79040 (金茶)</accent_gold>
+      <accent_green>#586346 (苔色)</accent_green>
+    </colors>
+    <typography>
+      <font_jp>'Shippori Mincho', 'Yu Mincho', serif</font_jp>
+      <font_en>'Cormorant Garamond', serif</font_en>
+      <vertical_writing>True (Section Titles)</vertical_writing>
+    </typography>
+    <ui_rules>
+      <asymmetry>True (Grid Layout)</asymmetry>
+      <micro_interaction>Duration 800ms, Elegant easing</micro_interaction>
+      <texture>Washi overlay (multiply, 0.04 opacity)</texture>
+      <shadow>0 4px 20px rgba(43, 43, 43, 0.06)</shadow>
+    </ui_rules>
+  </design_system_ref>
+
+  <data_models>
+    <model name="NavigationItem">
+      <field name="label" type="string" />
+      <field name="href" type="string" />
+      <values>
+        <item>お祝い・法事 (Occasion)</item>
+        <item>お料理 (Menu)</item>
+        <item>お部屋 (Interior)</item>
+        <item>店舗情報 (Access)</item>
+      </values>
+    </model>
+
+    <model name="NewsItem">
+      <field name="id" type="string" />
+      <field name="date" type="string" format="YYYY.MM.DD" />
+      <field name="title" type="string" />
+      <field name="category" type="enum">['Seasonal', 'Info', 'Menu']</field>
+    </model>
+
+    <model name="MenuItem">
+      <field name="name" type="string" />
+      <field name="description" type="string" />
+      <field name="price" type="string" />
+      <field name="imageSrc" type="string" />
+      <field name="tag" type="string" optional="true" />
+    </model>
+
+    <model name="ShopInfo">
+      <field name="name" type="string">和食屋 なごみ</field>
+      <field name="address" type="string" />
+      <field name="phone" type="string" />
+      <field name="hours" type="object">
+        <lunch>11:30 - 14:30 (L.O. 14:00)</lunch>
+        <dinner>17:30 - 22:00 (L.O. 21:00)</dinner>
+      </field>
+      <field name="closed" type="string">毎週水曜日、第一・第三火曜日</field>
+    </model>
+  </data_models>
+
+  <page_flow>
+    <page path="/" type="SinglePageApp">
+      <section id="hero">
+        <content>Main Visual + Catchphrase</content>
+        <component>NewsList (Overlay or Bottom)</component>
+      </section>
+      <section id="concept">
+        <content>Owner's greeting, Philosophy</content>
+        <style>Vertical text + Image asymmetry</style>
+      </section>
+      <section id="menu">
+        <content>Lunch, Dinner, Drinks tabs or list</content>
+        <interaction>Modal for details</interaction>
+      </section>
+      <section id="interior">
+        <content>Seating types (Counter, Private, Table)</content>
+        <interaction>Slider / Carousel</interaction>
+      </section>
+      <section id="access">
+        <content>Google Maps, Info, Reservation CTA</content>
+      </section>
+      <global_elements>
+        <header>Sticky, Glassmorphism</header>
+        <footer>Sitemap, Copyright</footer>
+        <floating_cta>Reserve Button (visible on mobile)</floating_cta>
+      </global_elements>
+    </page>
+  </page_flow>
+</project_blueprint>

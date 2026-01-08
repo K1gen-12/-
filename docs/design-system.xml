@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<designSystem version="2.0" name="Modern Japanese Cuisine Experience">
+  <meta>
+    <description>
+      「季節の移ろい（Seasonal Transitions）」と「一期一会（Hospitality）」を体現する和食料理店向けデザインシステム。
+      静謐な余白（Ma）、和紙の質感、そして「所作」を感じさせるモーションにより、
+      デジタル空間においても五感に響く体験を提供する。
+    </description>
+    <targetAudience>
+      Authentic Japanese Dining Seekers (30s - 60s, High-end)
+    </targetAudience>
+    <baseUnit>8px</baseUnit>
+    <lastUpdated>2026-01-08</lastUpdated>
+  </meta>
+
+  <tokens>
+    <colors>
+      <palette name="Base">
+        <color name="bg-primary" value="#FCFAF5" comment="胡粉色（ごふんいろ）：和紙のような温かみのある白"/>
+        <color name="bg-secondary" value="#F2EFE6" comment="練色（ねりいろ）：セクション背景、落ち着き"/>
+        <color name="bg-dark" value="#1A1A1A" comment="黒紅（くろべに）：フッター、没入感のある暗部"/>
+        <color name="overlay-dark" value="rgba(26, 26, 26, 0.4)" comment="モーダル背景用"/>
+      </palette>
+
+      <palette name="Text">
+        <color name="text-primary" value="#2B2B2B" comment="墨色（すみいろ）：漆黒ではなく、柔らかい黒"/>
+        <color name="text-secondary" value="#6E6E6E" comment="薄墨（うすずみ）：補足情報"/>
+        <color name="text-muted" value="#999999" comment="銀鼠（ぎんねず）：日付、メタデータ"/>
+        <color name="text-inverse" value="#FFFFFF" comment="暗背景上の文字"/>
+      </palette>
+
+      <palette name="Accent">
+        <color name="brand-gold" value="#B79040" comment="金茶（きんちゃ）：高級感、予約ボタン、リンクホバー"/>
+        <color name="brand-red" value="#9E3232" comment="紅柄色（べんがらいろ）：落款、祝い事、強調"/>
+        <color name="seasonal-green" value="#586346" comment="苔色（こけいろ）：季節のあしらい"/>
+      </palette>
+
+      <palette name="Border">
+        <color name="border-light" value="#E0DBCF" comment="境界線：主張しすぎない区切り"/>
+      </palette>
+    </colors>
+
+    <materials>
+      <texture name="washi-overlay">
+        <description>
+          bg-primaryの上に重ねるノイズパターン。
+          デジタル特有の冷たさを消し、空気感を作る。
+        </description>
+        <style>
+          <blendMode>multiply</blendMode>
+          <opacity>0.04</opacity>
+          <imageSource>assets/patterns/washi-noise.png</imageSource>
+        </style>
+      </texture>
+      <shadow name="elevation-soft">
+        <description>和紙を重ねたような、拡散する柔らかな影</description>
+        <value>0 4px 20px rgba(43, 43, 43, 0.06)</value>
+      </shadow>
+    </materials>
+
+    <typography>
+      <fontFamilies>
+        <family name="serif-jp" value="'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', serif"/>
+        <family name="sans-jp" value="'Zen Kaku Gothic New', 'Yu Gothic', 'Hiragino Kaku Gothic ProN', sans-serif"/>
+        <family name="serif-en" value="'Cormorant Garamond', serif" comment="見出し英語用"/>
+      </fontFamilies>
+
+      <sizes>
+        <size name="xs" value="13px" comment="注釈"/>
+        <size name="sm" value="15px" comment="スマホ本文"/>
+        <size name="base" value="16px" comment="PC本文基準"/>
+        <size name="lg" value="18px" comment="リード文"/>
+        <size name="xl" value="22px" comment="小見出し"/>
+        <size name="2xl" value="32px" comment="セクション見出し"/>
+        <size name="hero" value="48px" comment="FVキャッチコピー"/>
+      </sizes>
+
+      <lineHeights>
+        <height name="tategaki" value="2.2" comment="縦書き用：ゆったりとした時間を表現"/>
+        <height name="body" value="1.9" comment="横書き本文：可読性重視"/>
+        <height name="heading" value="1.5" comment="見出し用"/>
+      </lineHeights>
+    </typography>
+
+    <spacing>
+      <space name="section-gap" value="160px" comment="セクション間の余白（静寂）"/>
+      <space name="section-gap-mobile" value="80px" comment="SP版セクション間"/>
+      <space name="item-gap" value="40px" comment="要素間"/>
+      <space name="text-gap" value="24px" comment="段落間"/>
+    </spacing>
+
+    <motion>
+      <duration name="slow" value="800ms" comment="余韻を残す変化"/>
+      <duration name="normal" value="400ms" comment="UI操作"/>
+      <easing name="elegant">
+        <value>cubic-bezier(0.22, 1, 0.36, 1)</value>
+        <comment>入りは早く、止まりはゆっくり（襖が閉まる挙動）</comment>
+      </easing>
+      <interaction name="scroll-reveal">
+        <description>下から上へフワッと浮き上がる（Opacity 0->1, Y 20px->0）</description>
+      </interaction>
+    </motion>
+
+    <breakpoints>
+      <point name="mobile" value="768px" comment="縦書き解除・ハンバーガーメニュー"/>
+      <point name="tablet" value="1024px"/>
+      <point name="max-width" value="1440px"/>
+    </breakpoints>
+  </tokens>
+
+  <components>
+    <button type="primary">
+      <description>予約・CV用ボタン（最も重要）</description>
+      <style>
+        <backgroundColor>#B79040</backgroundColor>
+        <color>#FFFFFF</color>
+        <padding>18px 60px</padding>
+        <fontFamily>serif-jp</fontFamily>
+        <letterSpacing>0.15em</letterSpacing>
+        <border>none</border>
+        <borderRadius>0</borderRadius>
+        <transition>opacity 0.4s ease</transition>
+      </style>
+      <hover>
+        <opacity>0.8</opacity>
+      </hover>
+    </button>
+
+    <button type="outline">
+      <description>詳細リンク用ボタン</description>
+      <style>
+        <backgroundColor>transparent</backgroundColor>
+        <border>1px solid #2B2B2B</border>
+        <color>#2B2B2B</color>
+        <padding>14px 48px</padding>
+        <fontFamily>serif-jp</fontFamily>
+      </style>
+      <hover>
+        <backgroundColor>#2B2B2B</backgroundColor>
+        <color>#FFFFFF</color>
+      </hover>
+    </button>
+
+    <component name="TategakiTitle">
+      <description>セクション見出し（縦書き）</description>
+      <style>
+        <writingMode>vertical-rl</writingMode>
+        <textOrientation>upright</textOrientation>
+        <fontFamily>serif-jp</fontFamily>
+        <fontSize>32px</fontSize>
+        <letterSpacing>0.2em</letterSpacing>
+        <borderRight>1px solid #B79040</borderRight>
+        <paddingRight>16px</paddingRight>
+        <marginRight>24px</marginRight>
+        <responsive>Mobileでは横書き（horizontal-tb）に変更</responsive>
+      </style>
+    </component>
+
+    <navigation type="global">
+      <style>
+        <backgroundColor>rgba(252, 250, 245, 0.95)</backgroundColor>
+        <backdropFilter>blur(5px)</backdropFilter>
+        <borderBottom>1px solid #E0DBCF</borderBottom>
+        <height>80px</height>
+      </style>
+      <links>
+        <item>お料理</item>
+        <item>お部屋</item>
+        <item>お祝い・法事</item>
+        <item>店舗情報</item>
+      </links>
+      <cta>
+        <label>ご予約</label>
+        <color>#B79040</color>
+      </cta>
+    </navigation>
+
+    <card type="menu-item">
+      <layout>
+        <imagePosition>left</imagePosition>
+        <textPosition>right</textPosition>
+        <mobileLayout>stacked</mobileLayout>
+      </layout>
+      <style>
+        <backgroundColor>#FFFFFF</backgroundColor>
+        <boxShadow>elevation-soft</boxShadow>
+      </style>
+      <typography>
+        <titleFont>serif-jp</titleFont>
+        <priceFont>serif-en</priceFont>
+      </typography>
+    </card>
+
+    <iconography>
+      <style>
+        <strokeWidth>1px</strokeWidth>
+        <type>Line Art</type>
+        <color>#2B2B2B</color>
+        <description>
+          塗りつぶしなし、細い線画。幾何学的すぎず、わずかに有機的なライン。
+        </description>
+      </style>
+    </iconography>
+
+    <component name="Modal">
+      <description>画像拡大・詳細表示用ライトボックス</description>
+      <style>
+        <overlayColor>rgba(26, 26, 26, 0.9)</overlayColor>
+        <backdropFilter>blur(8px)</backdropFilter>
+        <animation>fadeIn 0.3s ease-out</animation>
+        <closeButton>
+          <position>top-right</position>
+          <icon>cross-thin</icon>
+          <color>#FFFFFF</color>
+        </closeButton>
+        <imageStyle>
+          <maxHeight>90vh</maxHeight>
+          <maxWidth>90vw</maxWidth>
+          <boxShadow>0 20px 40px rgba(0,0,0,0.5)</boxShadow>
+        </imageStyle>
+      </style>
+    </component>
+
+    <component name="NewsList">
+      <description>FV直下の季節のお知らせリスト</description>
+      <style>
+        <layout>vertical-list</layout>
+        <borderTop>1px solid #E0DBCF</borderTop>
+        <borderBottom>1px solid #E0DBCF</borderBottom>
+        <itemPadding>16px 0</itemPadding>
+        <dateStyle>
+          <fontFamily>serif-en</fontFamily>
+          <color>#999999</color>
+          <marginRight>16px</marginRight>
+        </dateStyle>
+        <titleStyle>
+          <fontFamily>serif-jp</fontFamily>
+          <color>#2B2B2B</color>
+        </titleStyle>
+        <hover>
+          <backgroundColor>rgba(183, 144, 64, 0.05)</backgroundColor>
+        </hover>
+      </style>
+    </component>
+  </components>
+
+  <guidelines>
+    <layoutRules>
+      <rule id="grid-asymmetry">
+        <description>
+          「不均衡の均衡」を表現するため、グリッドを左右非対称にする。
+          余白（Ma）を能動的なデザイン要素として扱い、視線を誘導する。
+        </description>
+      </rule>
+      <rule id="seasonal-notice">
+        <description>
+          FV直下に必ず「季節のお知らせ」を配置し、旬の情報を最優先する。
+        </description>
+      </rule>
+    </layoutRules>
+
+    <visualRules>
+      <rule id="image-quality">
+        <description>
+          写真は「シズル感」と「静謐さ」の両立。
+          彩度を抑え、自然光の陰影を活かす。トリミングは大胆な接写と引きを使い分ける。
+        </description>
+      </rule>
+    </visualRules>
+
+    <accessibilityRules>
+      <rule id="contrast">
+        <description>
+          ターゲット層（高齢含む）を考慮し、WCAG AA基準のコントラスト比（4.5:1）を遵守する。
+          特に明朝体の細ウェイト使用時はサイズや色に注意する。
+        </description>
+      </rule>
+      <rule id="touch-target">
+        <description>
+          モバイルでのタップ領域は最低44x44pxを確保する。
+        </description>
+      </rule>
+    </accessibilityRules>
+  </guidelines>
+
+</designSystem>
